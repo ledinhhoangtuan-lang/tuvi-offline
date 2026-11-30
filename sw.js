@@ -1,5 +1,5 @@
 /* Service Worker — cache toàn bộ để chạy offline 100% sau lần tải đầu */
-const VERSION = 'tuvi-477e8ff7';
+const VERSION = 'tuvi-6cc721b7';
 const PRECACHE = ["./","index.html","manifest.webmanifest","fonts/tv-sans-regular.woff","fonts/tv-sans-bold.woff","icon-180.png","icon-192.png","icon-512.png","icon-maskable-512.png"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(PRECACHE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));

@@ -96,11 +96,11 @@ details.opts summary{cursor:pointer;font-weight:700;color:var(--acc)}
 .laso .ls .tt{text-decoration:underline;text-underline-offset:2px}
 .laso .ts{position:absolute;left:0;right:2px;bottom:9px;text-align:center;font-size:13px;font-weight:700;color:#000}
 .laso .mk{position:absolute;left:5px;right:7px;bottom:28px;display:flex;flex-wrap:wrap;gap:3px}
-.laso .mk b{font-size:10px;font-weight:700;border:1px solid #000;border-radius:2px;padding:0 3px;line-height:13px;white-space:nowrap}
+.laso .mk b{font-size:11px;font-weight:800;border:1px solid #000;border-radius:2px;padding:0 3px;line-height:13px;white-space:nowrap}
 .laso .ls.dn>div>div{font-size:11.5px;line-height:14px}
 .laso .ages{margin-top:3px;font-size:9.5px;line-height:12px;color:#000;white-space:nowrap}
 .laso .ln{position:absolute;left:0;top:0;width:716px;height:956px;pointer-events:none}
-.laso .ax{position:absolute;font-size:12px;color:#000;white-space:nowrap;line-height:14px}
+.laso .ax{position:absolute;font-size:13px;font-weight:700;color:#000;white-space:nowrap;line-height:14px}
 .laso .lg{position:absolute;left:0;top:956px;width:716px;height:20px;line-height:20px;padding-left:28px;font-size:11px;font-weight:700;color:#000;white-space:nowrap}
 .laso .lg2{position:absolute;left:520px;top:956px;height:20px;line-height:20px;font-size:12px;font-weight:700;white-space:nowrap;color:#000}
 .laso .lg2 span{margin-right:8px}
@@ -581,7 +581,7 @@ function lapLaSo(inp) {
       napNamF: napFmt(yCan, yChi), napThangF: napFmt(mCan, mChi), napNgayF: napFmt(dCan, dChi), napGioF: napFmt(hCan, h),
       napNamH: napFmt(yCan, yChi).split(' ').pop(), napThangH: napFmt(mCan, mChi).split(' ').pop(),
       napNgayH: napFmt(dCan, dChi).split(' ').pop(), napGioH: napFmt(hCan, h).split(' ').pop(),
-      yCan, cungMenh: CHI[menh], cungThan: CHI[than], thPos, xemCan: mod(xem + 6, 10), xemChi: mod(xem + 8, 12),
+      yCan, cungMenh: CHI[menh], cungThan: CHI[than], thPos, thDir, xemCan: mod(xem + 6, 10), xemChi: mod(xem + 8, 12),
       canChiXem: CAN[mod(xem + 6, 10)] + ' ' + CHI[mod(xem + 8, 12)]
     }
   };
@@ -751,8 +751,9 @@ ${ages}<div class="mk">${mk}</div><div class="ts">${c.trangSinh}</div></div>`);
   // đường tam phương tứ chính
   const s0 = sel === null ? r.menh : sel, a = anchor(s0);
   const lines = [4, 8, 6].map(o => { const b = anchor((s0 + o) % 12); return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#6f8fe0" stroke-width="1"/>`; }).join('');
-  // nhãn chi (cung đối) quanh thiên bàn
-  const opp = p => CHI_T[(p + 6) % 12];
+  // nhãn 12 chi tiểu hạn quanh thiên bàn (khớp tuvilyso.vn): cung p mang chi của năm có tiểu hạn rơi vào p,
+  // tính từ năm xem (tiểu hạn tại thPos) và chạy cùng chiều tiểu hạn (nam thuận, nữ nghịch)
+  const opp = p => CHI_T[(((I.xemChi + I.thDir * (p - I.thPos)) % 12) + 12) % 12];
   const top = [5, 6, 7, 8].map(opp), bot = [2, 1, 0, 11].map(opp), lef = [4, 3].map(opp), rig = [9, 10].map(opp);
   const ax = [];
   const xs = [[190, 'left'], [CW + CW / 2, 'c'], [2 * CW + CW / 2, 'c'], [W - 190, 'right']];
