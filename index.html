@@ -59,8 +59,6 @@ details.opts summary{cursor:pointer;font-weight:700;color:var(--acc)}
 .og label{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.3}
 .og input{width:19px;height:19px;margin:0;flex:none}
 .og h4{grid-column:1/-1;margin:8px 0 0;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
-.yr{display:flex;align-items:center;gap:8px;grid-column:1/-1}
-.yr input[type=number]{width:96px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font-size:16px}
 #host{width:100%;overflow:hidden;border-radius:4px;box-shadow:0 1px 6px rgba(0,0,0,.12);background:#fff}
 #host.zoom{overflow-x:auto;-webkit-overflow-scrolling:touch}
 #scale{transform-origin:0 0;width:720px}
@@ -104,6 +102,40 @@ details.opts[open] summary::before{transform:rotate(90deg)}
 @media (prefers-reduced-transparency:reduce){.btn:not(.pri),.modeSeg,details.opts{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (prefers-contrast:more){.btn,.modeSeg,details.opts{border-color:var(--acc)}}
 @media (prefers-reduced-motion:reduce){.btn,.modeSeg button,.brand,details.opts summary::before{transition:none}}
+
+/* ===== Liquid Glass bóng hơn: form nhập liệu + thẻ Năm xem hạn ===== */
+:root{--gloss:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.55) 46%,rgba(255,255,255,.30) 54%,rgba(255,255,255,.62) 100%)}
+.btn:not(.pri),.modeSeg,details.opts{background:var(--gloss)}
+.btn:not(.pri):hover{background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.7) 46%,rgba(255,255,255,.45) 54%,rgba(255,255,255,.75) 100%)}
+.card{position:relative;background:var(--gloss);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);border:1px solid var(--glass-bd);border-radius:22px;padding:16px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(120,60,40,.12),inset 0 0 18px rgba(255,255,255,.35),0 8px 28px rgba(80,30,20,.16),0 1px 3px rgba(80,30,20,.10)}
+.card::before{content:"";position:absolute;left:14px;right:14px;top:0;height:1.5px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,1) 20%,rgba(255,255,255,1) 80%,transparent);pointer-events:none}
+.form{gap:14px}
+.form label{color:#5a4636;font-weight:700;font-size:12.5px;letter-spacing:.2px}
+.form input,.form select{color:var(--glass-ink);font-weight:600;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.88));border:1px solid rgba(255,255,255,.9);border-radius:14px;padding:11px 12px;min-height:46px;box-shadow:inset 0 2px 4px rgba(80,30,20,.14),inset 0 -1px 0 rgba(255,255,255,.95),0 1px 0 rgba(255,255,255,.8);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:box-shadow .15s,border-color .15s}
+.form input::placeholder{color:#8a7a6a;font-weight:400}
+.form input:focus,.form select:focus{outline:none;border-color:rgba(122,31,31,.7);box-shadow:inset 0 2px 4px rgba(80,30,20,.12),0 0 0 3px rgba(122,31,31,.22)}
+.form select{-webkit-appearance:none;appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,#7a1f1f 50%),linear-gradient(135deg,#7a1f1f 50%,transparent 50%),linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.88));background-position:calc(100% - 17px) 52%,calc(100% - 12px) 52%,0 0;background-size:5px 5px,5px 5px,100% 100%;background-repeat:no-repeat}
+.seg label{position:relative;background:var(--gloss);border:1px solid var(--glass-bd);border-radius:15px;color:var(--glass-ink);min-height:46px;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(120,60,40,.10),var(--glass-sh);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform .14s,background .18s}
+.seg label:active{transform:scale(.97)}
+.seg label:has(input:checked){color:#fff;background:linear-gradient(180deg,rgba(168,62,56,.96) 0%,rgba(128,32,30,.94) 50%,rgba(104,20,20,.95) 100%);border-color:rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 10px rgba(110,24,24,.35)}
+.btn.pri{background:linear-gradient(180deg,rgba(176,68,62,.96) 0%,rgba(132,34,32,.95) 50%,rgba(104,20,20,.96) 100%)}
+.form .btn.pri{border-radius:16px;min-height:50px;text-shadow:0 1px 1px rgba(0,0,0,.25)}
+/* thẻ Năm xem hạn cạnh cụm Đen trắng | Màu sắc */
+.yrCard{display:inline-flex;align-items:center;gap:4px;padding:3px 4px 3px 12px;min-height:44px;border:1px solid var(--glass-bd);border-radius:15px;background:var(--gloss);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(120,60,40,.10),var(--glass-sh);flex:none}
+.yrCard .yl{font-size:12px;font-weight:700;color:#5a4636;white-space:nowrap;margin-right:2px}
+.yrCard input{width:68px;text-align:center;font-weight:700;font-size:16px;color:var(--glass-ink);border:1px solid rgba(255,255,255,.9);border-radius:11px;padding:6px 2px;min-height:34px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.88));box-shadow:inset 0 2px 3px rgba(80,30,20,.14);-moz-appearance:textfield}
+.yrCard input::-webkit-outer-spin-button,.yrCard input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.yrCard input:focus{outline:none;box-shadow:inset 0 2px 3px rgba(80,30,20,.12),0 0 0 3px rgba(122,31,31,.22)}
+.yrCard .yb{width:34px;height:34px;border:1px solid var(--glass-bd);border-radius:11px;background:linear-gradient(180deg,#fff,rgba(255,255,255,.55));color:var(--acc);font-size:12px;cursor:pointer;box-shadow:inset 0 1px 0 #fff,0 1px 3px rgba(80,30,20,.16);transition:transform .14s;touch-action:manipulation;padding:0}
+.yrCard .yb:active{transform:scale(.92)}
+@media (max-width:400px){
+  .yrCard{display:inline-grid;grid-template-columns:auto auto auto;align-items:center;column-gap:4px;row-gap:1px;padding:3px 4px 4px;min-height:44px}
+  .yrCard .yl{grid-column:1/-1;text-align:center;font-size:9.5px;letter-spacing:.3px;margin:0;line-height:11px}
+  .yrCard .yb{width:30px;height:30px}
+  .yrCard input{width:58px;min-height:30px;padding:3px 2px}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.yrCard,.seg label:not(:has(input:checked)){background:rgba(255,255,255,.95)}}
+@media (prefers-reduced-transparency:reduce){.card,.yrCard,.form input,.form select,.seg label{-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 <style id="chartCss">/* ===== LÁ SỐ 720 x 980 (bám sát lá số mẫu của tuvilyso) ===== */
 .laso{position:relative;width:720px;height:980px;background:#fff;border:2px solid #000;box-sizing:border-box;
@@ -224,21 +256,20 @@ details.opts[open] summary::before{transform:rotate(90deg)}
       <div class="modeSeg" id="modeSeg" role="group" aria-label="Chế độ hiển thị lá số">
         <button type="button" data-m="0">Đen trắng</button><button type="button" data-m="1">Màu sắc</button>
       </div>
-      <button class="btn" id="btnEdit">✎ Sửa</button>
+      <div class="yrCard" id="yrCard"><span class="yl">Năm xem hạn</span>
+        <button class="yb" id="yPrev" type="button" aria-label="Năm trước">◀</button>
+        <input type="number" id="xem" inputmode="numeric" min="1700" max="2500" aria-label="Năm xem hạn">
+        <button class="yb" id="yNext" type="button" aria-label="Năm sau">▶</button>
+      </div>
+      <button class="btn" id="btnEdit">Sửa</button>
       <button class="btn pri" id="btnPng">⤓ Lưu ảnh</button>
       <button class="btn" id="btnPng2">Ảnh HD</button>
-      <button class="btn" id="btnPrint">⎙ In / PDF</button>
-      <button class="btn" id="btnSave">★ Lưu số</button>
-      <button class="btn" id="btnZoom">🔍 Phóng to</button>
+      <button class="btn" id="btnPrint">In / PDF</button>
+      <button class="btn" id="btnSave">Lưu số</button>
     </div>
     <details class="opts" id="opts">
       <summary>Tùy chọn hiển thị &amp; sao lưu</summary>
       <div class="og">
-        <div class="yr">Năm xem hạn:
-          <button class="btn" id="yPrev" type="button">◀</button>
-          <input type="number" id="xem" inputmode="numeric" min="1700" max="2500">
-          <button class="btn" id="yNext" type="button">▶</button>
-        </div>
         <h4>Tiểu hạn</h4>
         <label><input type="checkbox" data-o="tieuHan"><span>Đánh dấu Tiểu hạn (theo số tuổi) kèm dòng tuổi / địa chi ở thiên bàn</span></label>
         <label><input type="checkbox" data-o="tuoiAll"><span>Hiện số tuổi tiểu hạn tại mọi cung (theo địa chi của cung)</span></label>
@@ -882,7 +913,6 @@ $('laso').addEventListener('click', e => {
   const c = e.target.closest('.c[data-p]'); if (!c) return;
   const p = +c.dataset.p; sel = sel === p ? null : p; render();
 });
-$('btnZoom').onclick = () => { zoomed = !zoomed; $('btnZoom').textContent = zoomed ? '🔍 Vừa màn hình' : '🔍 Phóng to'; fit(); };
 $('btnPrint').onclick = () => window.print();
 $('yPrev').onclick = () => { $('xem').value = clampY((+$('xem').value || cur.xem) - 1); render(); };
 $('yNext').onclick = () => { $('xem').value = clampY((+$('xem').value || cur.xem) + 1); render(); };
