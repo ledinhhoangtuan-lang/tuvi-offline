@@ -1026,15 +1026,18 @@ window.addEventListener('appinstalled', () => $('btnInstall').classList.add('hid
 const standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
 if (/iPhone|iPad|iPod/i.test(navigator.userAgent) && !standalone) $('iosHint').classList.remove('hidden');
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  // chỉ hiện huy hiệu "Offline" khi SW xác nhận ĐỦ file cốt lõi đã nằm trong cache
+  navigator.serviceWorker.addEventListener('message', ev => { if (ev.data && ev.data.type === 'offline-ready' && ev.data.ok) $('offBadge').classList.remove('hidden'); });
   const regSW = () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(() => navigator.serviceWorker.ready).then(reg => {
-    $('offBadge').classList.remove('hidden');
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); // xin giữ bộ nhớ, tránh bị dọn cache
-    // cache có thể đã bị hệ điều hành dọn → nhờ SW nạp bù
-    if (window.caches) caches.match('index.html', { ignoreSearch: true }).then(h => { if (!h && reg.active) reg.active.postMessage('repair'); }).catch(() => {});
-    // PWA iOS/Android hiếm khi tự kiểm tra bản mới → kiểm tra mỗi lần quay lại ứng dụng
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && navigator.onLine) reg.update().catch(() => {}); });
+    (reg.active || navigator.serviceWorker.controller).postMessage('repair'); // kiểm tra + nạp bù cache, SW báo lại khi sẵn sàng
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible') return;
+      if (reg.active) reg.active.postMessage('check');
+      if (navigator.onLine) reg.update().catch(() => {});
+    });
   }).catch(() => {});
-  if (document.readyState === 'complete') regSW(); else window.addEventListener('load', regSW);
+  regSW(); // đăng ký ngay khi script chạy (không đợi 'load') để rút ngắn khoảng chưa có offline sau lần mở đầu tiên
 }
 
 /* khởi động */

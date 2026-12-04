@@ -1,6 +1,7 @@
 /* Service Worker — offline 100% (app shell + tài nguyên tĩnh), tương thích GitHub Pages subpath, iOS & Android */
-const VERSION = 'tuvi-c5e4c8e2';
-const PRECACHE = ["./","index.html","manifest.webmanifest","fonts/tv-sans-regular.woff","fonts/tv-sans-bold.woff","icon-32.png","icon-180.png","icon-192.png","icon-512.png","icon-maskable-512.png"];
+const VERSION = 'tuvi-e8eeae7e';
+const CORE = ["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","fonts/tv-sans-regular.woff","fonts/tv-sans-bold.woff"];
+const PRECACHE = ["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","fonts/tv-sans-regular.woff","fonts/tv-sans-bold.woff","icon-32.png","icon-180.png","icon-maskable-512.png"];
 const SHELL = 'index.html';
 const NET_TIMEOUT = 6000; // mạng chập chờn: quá 6s coi như mất mạng
 
@@ -12,25 +13,33 @@ const OFFLINE_HTML = '<!doctype html><meta charset="utf-8"><meta name="viewport"
   '<body style="font:16px/1.5 system-ui,sans-serif;text-align:center;padding:12vh 24px;color:#4a1313;background:#f4efe6"><h2>Chưa có bản offline</h2>' +
   '<p>Hãy mở ứng dụng một lần khi có mạng để lưu bản offline.</p><p><a href="./" style="color:#830103">Thử lại</a></p></body>';
 
-// Nạp toàn bộ tài nguyên cốt lõi; THIẾU BẤT KỲ FILE NÀO thì install thất bại (bản cũ vẫn chạy), không bao giờ có cache dở dang
+// Tải 1 file vào cache (thử lại 3 lần). Trả true nếu thành công.
+async function grab(cache, u) {
+  for (let i = 0; i < 3; i++) {
+    try { const r = await fetchTO(new Request(u, { cache: 'reload' }), 20000); if (r.ok) { await cache.put(u, r); return true; } } catch (_) {}
+  }
+  return false;
+}
+// File CỐT LÕI phải đủ thì install mới thành công; file phụ lỗi thì bỏ qua, không làm hỏng install
 async function precacheAll(cache) {
-  await Promise.all(PRECACHE.map(async u => {
-    const r = await fetchTO(new Request(u, { cache: 'reload' }), 20000);
-    if (!r.ok) throw new Error(u + ' → ' + r.status);
-    await cache.put(u, r);
-  }));
+  const res = await Promise.all(CORE.map(u => grab(cache, u)));
+  if (res.includes(false)) throw new Error('thiếu file cốt lõi: ' + CORE.filter((u, i) => !res[i]).join(', '));
+  await Promise.all(PRECACHE.filter(u => !CORE.includes(u)).map(u => grab(cache, u)));
 }
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(precacheAll).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(precacheAll).then(() => self.skipWaiting()).catch(err => caches.delete(VERSION).then(() => { throw err; })));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('tuvi-') && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
-// trang báo cache có thể đã bị hệ điều hành dọn (iOS/Android) → nạp bù các file còn thiếu
+// trang hỏi/nhờ sửa: nạp bù file thiếu, rồi báo lại "offline sẵn sàng" chỉ khi mọi file cốt lõi đã có trong cache
 self.addEventListener('message', e => {
-  if (e.data !== 'repair') return;
+  if (e.data !== 'repair' && e.data !== 'check') return;
+  const src = e.source;
   e.waitUntil(caches.open(VERSION).then(async c => {
-    for (const u of PRECACHE) if (!(await c.match(u))) { try { const r = await fetchTO(new Request(u, { cache: 'reload' }), 20000); if (r.ok) await c.put(u, r); } catch (_) {} }
+    for (const u of PRECACHE) if (!(await c.match(u))) await grab(c, u);
+    let okAll = true; for (const u of CORE) if (!(await c.match(u))) okAll = false;
+    if (src) src.postMessage({ type: 'offline-ready', ok: okAll, version: VERSION });
   }));
 });
 
