@@ -284,7 +284,7 @@ details.opts[open] summary::before{transform:rotate(90deg)}
         <h4>Sao lưu động (tiền tố “L.”)</h4>
         <label style="grid-column:1/-1"><input type="checkbox" data-o="luuOn"><span><b>Bật nhóm sao lưu động</b> (tắt = ẩn toàn bộ sao “L.” bên dưới)</span></label>
         <label><input type="checkbox" data-o="thaiTue"><span>L. Thái Tuế (cung địa chi năm xem)</span></label>
-        <label><input type="checkbox" data-o="vong"><span>L. Tang Môn, Bạch Hổ, Điếu Khách</span></label>
+        <label><input type="checkbox" data-o="vong"><span>L. Tang Môn, Bạch Hổ</span></label>
         <label><input type="checkbox" data-o="locKinhDa"><span>L. Lộc Tồn, Kình Dương, Đà La</span></label>
         <label><input type="checkbox" data-o="thienMa"><span>L. Thiên Mã</span></label>
         <label><input type="checkbox" data-o="khocHu"><span>L. Thiên Khốc, Thiên Hư</span></label>
@@ -881,6 +881,8 @@ function render() {
   const p = Object.assign({}, cur, { xem: xv });
   const r = lapLaSo(p); lastR = r;
   const luu = luuStars(r, r.info.xem, { vanTinh: opt.vanTinh, thaiTue: opt.luuOn && opt.thaiTue, vong: opt.luuOn && opt.vong, loc: opt.luuOn && opt.locKinhDa, ma: opt.luuOn && opt.thienMa, khocHu: opt.luuOn && opt.khocHu, tuHoa: opt.luuOn && opt.tuHoa });
+  // bỏ sao lưu động "L. Điếu Khách" khỏi hiển thị (chỉ lọc ở lớp hiển thị, không đổi engine; sao Điếu Khách gốc của lá số vẫn giữ)
+  luu.forEach(c => { c.L = c.L.filter(x => x.n !== 'L. Điếu Khách'); c.R = c.R.filter(x => x.n !== 'L. Điếu Khách'); });
   $('laso').classList.toggle('color', !!opt.mauSac);
   $('laso').innerHTML = build(r, luu);
   squeeze(); fit();
