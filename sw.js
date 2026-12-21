@@ -1,5 +1,5 @@
 /* Service Worker — offline 100% (app shell + tài nguyên tĩnh), tương thích GitHub Pages subpath, iOS & Android */
-const VERSION = 'tuvi-e8eeae7e';
+const VERSION = 'tuvi-386bb325';
 const CORE = ["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","fonts/tv-sans-regular.woff","fonts/tv-sans-bold.woff"];
 const PRECACHE = ["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","fonts/tv-sans-regular.woff","fonts/tv-sans-bold.woff","icon-32.png","icon-180.png","icon-maskable-512.png"];
 const SHELL = 'index.html';

@@ -139,6 +139,12 @@ details.opts[open] summary::before{transform:rotate(90deg)}
 
 /* Lưu ảnh dùng đúng kiểu .btn như Sửa / Lưu số / In-PDF; khi đang xuất ảnh chỉ khóa nhấn, không đổi màu */
 #btnPng:disabled{opacity:1;cursor:progress}
+
+/* ===== Màn hình rộng hơn lá số (desktop, iPad, điện thoại xoay ngang): lá số cố định 720px nhưng khung #host có thể rộng tới 760px → dư khoảng trắng ở mép phải.
+   Khóa khung đúng 720px và căn giữa để lưới 4 cột lấp kín chiều ngang. Điện thoại dọc (<721px) vẫn dùng cơ chế thu nhỏ vừa khít như cũ; không áp dụng khi in. ===== */
+@media screen and (min-width:721px){
+  #host{max-width:720px;margin-left:auto;margin-right:auto}
+}
 </style>
 <style id="chartCss">/* ===== LÁ SỐ 720 x 980 (bám sát lá số mẫu của tuvilyso) ===== */
 .laso{position:relative;width:720px;height:980px;background:#fff;border:2px solid #000;box-sizing:border-box;
